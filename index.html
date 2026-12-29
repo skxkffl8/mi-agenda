@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Mi agenda</title>
+<title>Agenda 2027</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <meta name="theme-color" content="#cfdbc3" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#17201a" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23314a3a'/%3E%3Cpath d='M8 25C7 13 14 7 25 7c0 11-6 18-17 18zM8 25l10-11' fill='%23b9d08b' stroke='%23314a3a' stroke-width='1.6'/%3E%3C/svg%3E">
@@ -68,7 +68,7 @@ button:disabled{opacity:.45;cursor:default}
 .dn{font-size:18px;font-weight:500}.dn small{display:block;font-size:15px;font-weight:400;color:var(--corteza);line-height:1.2}
 .dia.hoy .nd{background:var(--mes);color:light-dark(#fff,#17201a);border-radius:0 50% 50% 50%;width:46px;height:46px;display:grid;place-items:center;font-size:27px}
 .fest .nd{color:light-dark(#a2322f,#ec9a8e)}.dia.hoy.fest .nd{color:light-dark(#fff,#17201a)}
-.dh .crece{overflow-wrap:anywhere}
+.fuera .nd,.fuera .dn{color:var(--suave)}.fuera .nd{font-weight:400}.dia.hoy.fuera .nd{color:light-dark(#fff,#17201a)}.dh .crece{overflow-wrap:anywhere}
 .turno{appearance:none;border:1px dashed var(--borde);background:none;border-radius:99px;min-height:34px;padding:2px 14px;font-size:15px;color:var(--suave);max-width:112px;text-overflow:ellipsis;cursor:pointer}
 .turno.si{border:0;background:var(--tc);color:var(--tt);font-weight:700}.turno option{background:var(--papel);color:var(--tinta)}
 .caja{position:relative}
@@ -175,7 +175,7 @@ dialog h3{font-size:26px}dialog section{margin-top:20px}dialog h4{margin:0 0 8px
 </style>
 </head><body>
 <header class="barra">
-  <h1>Mi agenda</h1>
+  <h1>Agenda 2027</h1>
   <nav id="vistas" aria-label="Secciones"></nav>
   <button type="button" class="cuenta" data-a="ajustes"><span id="est" role="status"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/></svg><span>Ajustes</span></button>
 </header>
@@ -350,13 +350,15 @@ const D = s => new Date(s + "T12:00:00Z"), iso = d => d.toISOString().slice(0, 1
 const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const sem = s => (D(s).getUTCDay() + 6) % 7, lunes = s => mas(s, -sem(s)), dd = s => +s.slice(8), mm = s => +s.slice(5, 7) - 1, aa = s => +s.slice(0, 4);
 const ym = (y, m) => `${y}-${String(m + 1).padStart(2, "0")}`, largo = (y, m) => new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+/* La agenda es solo de un año: las semanas de los bordes enseñan también los días vecinos */
+const ANO = 2027, tope = s => s < ANO + "-01-01" ? ANO + "-01-01" : s > ANO + "-12-31" ? ANO + "-12-31" : s, eje = s => tope(mas(lunes(s), 3));
 const nSem = s => { const j = mas(lunes(s), 3); return 1 + Math.floor((D(j) - D(aa(j) + "-01-01")) / 6048e5); };
 const MES = "Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre".split(" "), DIA = "Lunes Martes Miércoles Jueves Viernes Sábado Domingo".split(" "), L = "LMXJVSD";
 const COL = [["#a63a45"], ["#b88a12", "#22180a"], ["#c0587a"], ["#7360a0"], ["#5a8638"], ["#46709e"], ["#d9971a", "#22180a"], ["#a83e6c"], ["#7a4e6b"], ["#b04026"], ["#c9a022", "#22180a"], ["#1f5a3f"]];
 const tono = m => `--c:${COL[m][0]};--mt:${COL[m][1] || "#fff"}`;
-/* Festivos de Corea del Sur (2027 según el calendario oficial publicado en junio de 2026). Los de luna solo están hasta 2028. */
+/* Festivos de Corea del Sur (2027 según el calendario oficial publicado en junio de 2026). */
 const FIJOS = {"01-01": "Año Nuevo", "03-01": "Día del Movimiento de Independencia", "05-01": "Día del Trabajo", "05-05": "Día del Niño", "06-06": "Día de los Caídos", "07-17": "Día de la Constitución", "08-15": "Día de la Liberación", "10-03": "Fundación Nacional", "10-09": "Día del Hangul", "12-25": "Navidad"};
-const FEST = {"2027-02-06": "Víspera de Seollal", "2027-02-07": "Seollal", "2027-02-08": "Seollal", "2027-02-09": "Festivo sustitutivo", "2027-05-03": "Festivo sustitutivo", "2027-05-13": "Nacimiento de Buda", "2027-07-19": "Festivo sustitutivo", "2027-08-16": "Festivo sustitutivo", "2027-09-14": "Víspera de Chuseok", "2027-09-15": "Chuseok", "2027-09-16": "Chuseok", "2027-10-04": "Festivo sustitutivo", "2027-10-11": "Festivo sustitutivo", "2027-12-27": "Festivo sustitutivo", "2028-01-26": "Víspera de Seollal", "2028-01-27": "Seollal", "2028-01-28": "Seollal", "2028-05-02": "Nacimiento de Buda", "2028-10-02": "Víspera de Chuseok", "2028-10-03": "Chuseok", "2028-10-04": "Chuseok", "2028-10-05": "Festivo sustitutivo"};
+const FEST = {"2027-02-06": "Víspera de Seollal", "2027-02-07": "Seollal", "2027-02-08": "Seollal", "2027-02-09": "Festivo sustitutivo", "2027-05-03": "Festivo sustitutivo", "2027-05-13": "Nacimiento de Buda", "2027-07-19": "Festivo sustitutivo", "2027-08-16": "Festivo sustitutivo", "2027-09-14": "Víspera de Chuseok", "2027-09-15": "Chuseok", "2027-09-16": "Chuseok", "2027-10-04": "Festivo sustitutivo", "2027-10-11": "Festivo sustitutivo", "2027-12-27": "Festivo sustitutivo"};
 const festivo = s => lee("cfg", "sinFestivos") ? "" : FEST[s] || FIJOS[s.slice(5)] || "";
 const TUR = [["Mañana", "#e2b545", "#2b2408"], ["Tarde", "#b8562f", "#fff"], ["Noche", "#3f5577", "#fff"], ["Libre", "#8fb368", "#1b260f"], ["", "#7a4e6b", "#fff"], ["", "#3f86a6", "#fff"]];
 const turnos = () => TUR.map((t, i) => ({i, n: lee("cfg", "turnos", String(i)) ?? t[0], e: `--tc:${t[1]};--tt:${t[2]}`})).filter(t => t.n);
@@ -372,7 +374,7 @@ const hecho = (h, s) => !!lee("m-" + s.slice(0, 7), "h", h, s.slice(8));
 const I = {izq: '<path d="M15 5l-7 7 7 7"/>', der: '<path d="M9 5l7 7-7 7"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', peg: '<path d="M20 13V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h6zM13 20v-4a3 3 0 0 1 3-3h4"/>', est: '<path d="M12 3.800l2.500 5.300 5.800.7-4.300 4 1.100 5.700-5.100-2.800-5.100 2.800L8 13.800l-4.300-4 5.800-.7z"/>'};
 const ico = (n, a, t, x = "") => `<button type="button" class="ico ${n === "est" ? "star" : ""}" data-a="${a}" aria-label="${esc(t)}" title="${esc(t)}" ${x}><svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg></button>`;
 const VIS = {semana: ["Semana", '<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>'], mes: ["Mes", '<path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7M9.300 10.500V20M14.700 10.500V20"/>'], ano: ["Año", '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/>'], habitos: ["Hábitos", '<path d="M5 20C4 10 10 4 20 4c0 10-5 16-15 16zM5 20l8-9"/>'], cuaderno: ["Cuaderno", '<path d="M7 3h12v18H7zM4 7h5M4 12h5M4 17h5M12 8h4M12 12h4"/>']};
-let V = {v: "semana", f: hoy(), sub: "fechas"}, pintar = null, sel = null, viejo = false;
+let V = {v: "semana", f: tope(hoy()), sub: "fechas"}, pintar = null, sel = null, viejo = false;
 const wid = (s = V.f) => "s-" + lunes(s), mid = (s = V.f) => "m-" + s.slice(0, 7);
 
 /* ---------- Piezas ---------- */
@@ -380,7 +382,9 @@ const area = (id, p, ph, n, lab, k) => `<textarea class="lin" style="--n:${n}" r
 const pegado = p => `<button type="button" class="peg ${p.t ? "txt" : ""}" data-p="${p.id}" data-k="p${p.id}" aria-pressed="${sel === p.id}" aria-label="Pegatina: ${esc(p.t || PEG[p.k]?.[0])}" style="left:${(p.x * 100).toFixed(2)}%;top:${p.y}px;--z:${p.z || 1};--g:${p.g || 0}deg">${p.t ? rot(p.t, p.c || 0) : pegSvg(p.k)}</button>`;
 const pegatinas = (b, s) => lista(lee(wid(s), "p")).filter(p => p.b === b && (p.t || PEG[p.k]));
 const caja = (b, h) => `<div class="caja" data-b="${b}">${h}${pegatinas(b, V.f).map(pegado).join("")}</div>`;
-const pasos = (que, hoyT) => `<div class="pasos">${ico("izq", "antes", que + " anterior")}${ico("der", "despues", que + " siguiente")}<button type="button" class="hoy" data-a="hoy">${hoyT}</button></div>`;
+const alli = n => V.v === "semana" ? tope(mas(lunes(V.f), n < 0 ? -1 : 7)) : tope(iso(new Date(Date.UTC(aa(V.f), mm(V.f) + n, 1))));
+const hay = n => V.v === "semana" ? lunes(alli(n)) !== lunes(V.f) : alli(n).slice(0, 7) !== V.f.slice(0, 7);
+const pasos = (que, hoyT) => `<div class="pasos">${ico("izq", "antes", que + " anterior", hay(-1) ? "" : "disabled")}${ico("der", "despues", que + " siguiente", hay(1) ? "" : "disabled")}<button type="button" class="hoy" data-a="hoy">${hoyT}</button></div>`;
 function mini(y, m, act) {
   const p = ym(y, m) + "-", h0 = hoy(), hue = sem(p + "01"), l = lunes(V.f);
   let o = [...L].map(x => `<b>${x}</b>`).join("") + "<span></span>".repeat(hue);
@@ -391,7 +395,7 @@ function mini(y, m, act) {
 }
 function dia(s) {
   const i = sem(s), f = festivo(s), ev = [f, ...deldia(s).map(x => cumple(x, s))].filter(Boolean), t = turno(s), h = s === hoy();
-  return `<section class="dia ${h ? "hoy" : ""} ${f || i === 6 ? "fest" : ""}" id="d${i}"><div class="dh"><span class="nd">${dd(s)}</span><h3 class="dn crece">${DIA[i]}${ev.length ? `<small>${esc(ev.join(", "))}</small>` : ""}</h3>
+  return `<section class="dia ${aa(s) !== ANO ? "fuera" : ""} ${h ? "hoy" : ""} ${f || i === 6 ? "fest" : ""}" id="d${i}"><div class="dh"><span class="nd">${dd(s)}</span><h3 class="dn crece">${DIA[i]}${ev.length ? `<small>${esc(ev.join(", "))}</small>` : ""}</h3>
   <select class="turno ${t ? "si" : ""}" ${t ? `style="${t.e}"` : ""} data-t="${s}" data-k="t${i}" aria-label="Turno del ${DIA[i].toLowerCase()}"><option value="">Turno</option>${turnos().map(x => `<option value="${x.i}" ${t?.i === x.i ? "selected" : ""}>${esc(x.n)}</option>`).join("")}</select>${ico("peg", "tray", "Poner una pegatina el " + DIA[i].toLowerCase(), `data-b="${i}"`)}</div>
   ${caja(String(i), area(wid(), ["d", String(i)], "", i > 4 ? 4 : 5, DIA[i] + " " + dd(s), "d" + i))}</section>`;
 }
@@ -413,11 +417,11 @@ function bloqueHab() {
 const corto = s => `${dd(s)} ${MES[mm(s)].slice(0, 3).toLowerCase()}`;
 const P = {
   semana() {
-    const l = lunes(V.f), d = i => mas(l, i), h = hoy();
-    return `<div class="doble orden"><div class="pag izq"><div><div class="cab"><div><h2>${corto(l)} al ${corto(d(6))}</h2><p class="suave" style="margin-top:8px">Semana ${nSem(l)} de ${aa(d(3))}</p>${pasos("Semana", "Esta semana")}</div>${planta(mm(d(3)))}</div>
+    const l = lunes(V.f), d = i => mas(l, i), h = hoy(), c = eje(V.f);
+    return `<div class="doble orden"><div class="pag izq"><div><div class="cab"><div><h2>${corto(l)} al ${corto(d(6))}</h2><p class="suave" style="margin-top:8px">${aa(l) < ANO ? "Primera semana de " + ANO : `Semana ${nSem(l)} de ${ANO}`}</p>${pasos("Semana", "Esta semana")}</div>${planta(mm(c))}</div>
     <div class="salto">${[...L].map((x, i) => `<button type="button" data-a="salta" data-i="${i}" class="${d(i) === h ? "hoy" : ""}" aria-label="Ir al ${DIA[i].toLowerCase()} ${dd(d(i))}">${x}<b>${dd(d(i))}</b></button>`).join("")}</div></div>
     ${[0, 1, 2].map(i => dia(d(i))).join("")}<div class="foot">${bloqueTareas()}${bloqueHab()}</div></div>
-    <div class="pag der"><div class="cab"><div><h3 style="color:var(--mes)">${MES[mm(d(3))]} de ${aa(d(3))}</h3><p class="suave" style="max-width:24ch;margin-top:6px">Toca un día para abrir su semana.</p></div>${mini(aa(d(3)), mm(d(3)), 1)}</div>
+    <div class="pag der"><div class="cab"><div><h3 style="color:var(--mes)">${MES[mm(c)]} de ${ANO}</h3><p class="suave" style="max-width:24ch;margin-top:6px">Toca un día para abrir su semana.</p></div>${mini(ANO, mm(c), 1)}</div>
     ${dia(d(3))}${dia(d(4))}<div class="finde">${dia(d(5))}${dia(d(6))}</div>
     <section class="bloque notasem"><div class="sp"><h3>Notas de la semana</h3>${ico("peg", "tray", "Poner una pegatina en las notas", 'data-b="n"')}</div>${caja("n", area(wid(), ["n"], "Ideas, recados, frases, listas…", 9, "Notas de la semana", "n"))}</section></div></div>`;
   },
@@ -437,7 +441,7 @@ const P = {
   },
   ano() {
     const y = aa(V.f);
-    return `<div class="entera"><div class="cab"><div><h2>${y}</h2>${pasos("Año", "Este año")}</div></div><div class="anual">${MES.map((n, m) => `<section class="mm tm" style="${tono(m)}"><button type="button" class="tit" data-a="mes" data-m="${m}">${n}${planta(m)}</button>${mini(y, m)}</section>`).join("")}</div><p class="suave" style="margin-top:28px">En rojo, domingos y festivos. Con contorno, tus cumpleaños y fechas importantes.</p></div>`;
+    return `<div class="entera"><div class="cab"><div><h2>${y}</h2></div></div><div class="anual">${MES.map((n, m) => `<section class="mm tm" style="${tono(m)}"><button type="button" class="tit" data-a="mes" data-m="${m}">${n}${planta(m)}</button>${mini(y, m)}</section>`).join("")}</div><p class="suave" style="margin-top:28px">En rojo, domingos y festivos. Con contorno, tus cumpleaños y fechas importantes.</p></div>`;
   },
   habitos() {
     const y = aa(V.f), m = mm(V.f), p = ym(y, m) + "-", N = largo(y, m), hs = habitos(), ya = hs.map(h => h.n.toLowerCase()), sug = ["Leer", "Escribir", "Estudiar coreano", "Caminar", "Beber agua", "Dormir pronto"].filter(x => !ya.includes(x.toLowerCase()));
@@ -455,12 +459,12 @@ const P = {
 const Q = {
   fechas() {
     const fs = fechas().sort((a, b) => a.f.slice(5).localeCompare(b.f.slice(5)));
-    return `<form class="alta" data-s="fecha"><label>Nombre<input class="campo" name="n" data-k="fn" autocomplete="off" required></label><label>Día<input class="campo" type="date" name="f" data-k="ff" value="${V.f}" required></label><label>Tipo<select class="campo" name="k" data-k="fk"><option value="cumple">Cumpleaños</option><option value="anual">Fecha que se repite cada año</option><option value="una">Fecha única</option></select></label><button class="lleno">Añadir</button></form>
+    return `<form class="alta" data-s="fecha"><label>Nombre<input class="campo" name="n" data-k="fn" autocomplete="off" required></label><label>Día<input class="campo" type="date" name="f" data-k="ff" value="${V.f}" required></label><label>Tipo<select class="campo" name="k" data-k="fk"><option value="cumple">Cumpleaños</option><option value="una">Fecha importante</option></select></label><button class="lleno">Añadir</button></form>
     ${fs.length ? `<div class="pormes">${MES.map((n, m) => { const x = fs.filter(f => mm(f.f) === m); return x.length ? `<section class="tm" style="${tono(m)}"><h3>${n}</h3><ul class="fechas">${x.map(f => `<li><span class="nd">${dd(f.f)}</span><span>${esc(f.n)}<br><span class="suave">${{cumple: "Cumpleaños", anual: "Cada año", una: aa(f.f)}[f.k]}</span></span>${ico("x", "bf", "Borrar " + f.n, `data-i="${f.id}"`)}</li>`).join("")}</ul></section>` : ""; }).join("")}</div>` : '<p class="vacio">Apunta aquí cumpleaños, aniversarios y vencimientos. Aparecerán solos en la semana, el mes y el año.</p>'}`;
   },
   metas() {
-    const y = aa(V.f), g = lista(lee("cfg", "metas")).filter(x => x.y === y);
-    return `<div class="fila" style="margin-bottom:18px"><h3>Metas de ${y}</h3>${ico("izq", "y-", "Año anterior")}${ico("der", "y+", "Año siguiente")}</div><form class="alta" data-s="meta"><input class="campo crece" name="x" data-k="gx" placeholder="Nueva meta" aria-label="Nueva meta" autocomplete="off" style="max-width:420px"><select class="campo" name="c" data-k="gc" aria-label="Área">${Object.entries(CAT).map(([k, c]) => `<option value="${k}">${c[0]}</option>`).join("")}</select><button class="lleno">Añadir</button></form>
+    const y = aa(V.f), g = lista(lee("cfg", "metas"));
+    return `<div class="fila" style="margin-bottom:18px"><h3>Metas de ${y}</h3></div><form class="alta" data-s="meta"><input class="campo crece" name="x" data-k="gx" placeholder="Nueva meta" aria-label="Nueva meta" autocomplete="off" style="max-width:420px"><select class="campo" name="c" data-k="gc" aria-label="Área">${Object.entries(CAT).map(([k, c]) => `<option value="${k}">${c[0]}</option>`).join("")}</select><button class="lleno">Añadir</button></form>
     ${g.length ? `<div class="tarj">${g.map(x => { const p = lista(x.p), ok = p.filter(q => q.ok).length, r = q => JSON.stringify(["cfg", "metas", x.id, ...q]);
       return `<section class="meta"><div class="sp"><input class="noml" value="${esc(x.x)}" data-g='${r(["x"])}' data-k="gn${x.id}" aria-label="Meta">${ico("x", "bg", "Borrar meta", `data-i="${x.id}"`)}</div><div class="sp">${cats(x.c, `data-gc="${x.id}" data-k="gk${x.id}" aria-label="Área" `)}<span class="suave">${p.length ? `${ok} de ${p.length} pasos` : "Sin pasos todavía"}</span></div><div class="avance"><i style="width:${p.length ? ok / p.length * 100 : 0}%"></i></div>
       <ul>${p.map(q => `<li class="tar ${q.ok ? "ok" : ""}"><input type="checkbox" class="chk" ${q.ok ? "checked" : ""} data-gp="${x.id}" data-i="${q.id}" data-k="gp${q.id}" aria-label="Hecho: ${esc(q.x)}"><input type="text" value="${esc(q.x)}" data-g='${r(["p", q.id, "x"])}' data-k="gt${q.id}" aria-label="Paso">${ico("x", "bp", "Borrar paso", `data-i="${x.id}" data-j="${q.id}"`)}</li>`).join("")}</ul><form class="nueva" data-s="paso" data-i="${x.id}"><input class="campo" name="x" data-k="np${x.id}" placeholder="Siguiente paso" aria-label="Nuevo paso" autocomplete="off"><button>Añadir</button></form></section>`; }).join("")}</div>` : '<p class="vacio">Escribe una meta y divídela en pasos pequeños. La barra avanza cada vez que marcas uno.</p>'}`;
@@ -478,7 +482,7 @@ const crece = t => { if (CSS.supports("field-sizing", "content")) return; t.styl
 const escribiendo = () => document.activeElement?.matches?.("#libro textarea,#libro input:not([type=checkbox])");
 function pinta(deFuera) {
   if (deFuera && (escribiendo() || arr)) { viejo = true; return; } viejo = false;
-  const lib = $("libro"), m = V.v === "semana" ? mm(mas(lunes(V.f), 3)) : mm(V.f), a = document.activeElement, k = lib.contains(a) && a.dataset.k, en = k && "selectionStart" in a ? [a.selectionStart, a.selectionEnd] : 0;
+  const lib = $("libro"), m = mm(V.v === "semana" ? eje(V.f) : V.f), a = document.activeElement, k = lib.contains(a) && a.dataset.k, en = k && "selectionStart" in a ? [a.selectionStart, a.selectionEnd] : 0;
   lib.className = "tm"; lib.style.cssText = tono(m); lib.ariaBusy = modo === "cargando"; lib.inert = modo === "cargando";
   lib.innerHTML = P[V.v](); lib.querySelectorAll("textarea").forEach(crece);
   if (k) { const e = lib.querySelector(`[data-k="${k}"]`); e?.focus({preventScroll: true}); try { if (en) e.setSelectionRange(...en); } catch {} }
@@ -529,11 +533,11 @@ const suelta = e => {
 document.addEventListener("pointerup", suelta); document.addEventListener("pointercancel", suelta);
 
 /* ---------- Acciones ---------- */
-const mueve = n => { const y = aa(V.f), m = mm(V.f); if (V.v === "semana") return ve({f: mas(lunes(V.f), n * 7)}); if (V.v === "ano") return ve({f: ym(y + n, m) + "-01"}); const d = new Date(Date.UTC(y, m + n, 1)); ve({f: iso(d)}); };
+const mueve = n => { if (hay(n)) ve({f: alli(n)}); };
 const nuevoH = n => guarda("cfg", ["habitos", nid()], {n, o: Date.now()});
 const A = {
   ver: d => ve({v: d.v, ...(d.sub ? {sub: d.sub} : {})}), sub: d => ve({sub: d.sub}), antes: () => mueve(-1), despues: () => mueve(1),
-  hoy() { ve({f: hoy()}); if (V.v === "semana") alDia(sem(hoy())); }, dia: d => { ve({v: "semana", f: d.f}); alDia(sem(d.f), 1); }, mes: d => ve({v: V.v === "habitos" ? "habitos" : "mes", f: ym(aa(V.v === "semana" ? mas(lunes(V.f), 3) : V.f), +d.m) + "-01"}),
+  hoy() { ve({f: tope(hoy())}); if (V.v === "semana") alDia(sem(tope(hoy()))); }, dia: d => { ve({v: "semana", f: d.f}); alDia(sem(d.f), 1); }, mes: d => ve({v: V.v === "habitos" ? "habitos" : "mes", f: ym(ANO, +d.m) + "-01"}),
   cel(d) { if (pintar == null) return A.dia(d); const r = [mid(d.f), ["t", d.f.slice(8)]]; guarda(...r, turno(d.f)?.i === pintar ? undefined : pintar); pinta(); },
   pinta(d) { pintar = d.i === "" || pintar === +d.i ? null : +d.i; pinta(); }, salta: d => alDia(d.i),
   tray(d) { donde = d.b; tray(); }, pega: d => pega(d.x ? {t: d.x, c: +d.c} : {k: d.q}), cierra: () => $("dlg").close(), ajustes, entra: () => entra(), sale: () => sale(), pasa: () => pasa(), toast() { $("toast").className = ""; deshacer?.(); },
@@ -541,7 +545,6 @@ const A = {
   pri(d) { guarda(wid(), ["t", d.i, "e"], !lee(wid(), "t", d.i, "e")); pinta(); }, bt: d => quita(wid(), ["t", d.i], "Tarea borrada."),
   traer() { const de = "s-" + mas(lunes(V.f), -7); for (const {id, ...x} of tareas(de).filter(x => !x.ok)) { guarda(wid(), ["t", id], x); guarda(de, ["t", id], undefined); } pinta(); },
   sug(d) { nuevoH(d.n); pinta(); }, bh: d => quita("cfg", ["habitos", d.i], "Hábito borrado."), bf: d => quita("cfg", ["fechas", d.i], "Fecha borrada."), bg: d => quita("cfg", ["metas", d.i], "Meta borrada."), bp: d => quita("cfg", ["metas", d.i, "p", d.j], "Paso borrado."), bn: d => quita(d.i, [], "Página borrada."),
-  "y-": () => ve({f: ym(aa(V.f) - 1, mm(V.f)) + "-01"}), "y+": () => ve({f: ym(aa(V.f) + 1, mm(V.f)) + "-01"}),
   np() { const id = "p-" + nid(); guarda(id, [], {t: "", x: "", o: Date.now()}); ve({p: id}); $("libro").querySelector(".tn")?.focus(); }, ap: d => ve({p: d.i})
 };
 document.addEventListener("click", e => {
@@ -558,7 +561,7 @@ document.addEventListener("change", e => { const t = e.target, d = t.dataset;
 document.addEventListener("submit", e => { e.preventDefault(); const f = e.target, v = Object.fromEntries(new FormData(f)), s = f.dataset.s, x = (v.x ?? v.n ?? "").trim(); if (!x) return f.querySelector("input").focus();
   const o = Date.now();
   if (s === "rotulo") return pega({t: x, c: +v.c});
-  if (s === "tarea") guarda(wid(), ["t", nid()], {x, c: v.c, ok: false, e: false, o}); if (s === "habito") nuevoH(x); if (s === "fecha") guarda("cfg", ["fechas", nid()], {n: x, f: v.f, k: v.k, a: v.k !== "una", o});
+  if (s === "tarea") guarda(wid(), ["t", nid()], {x, c: v.c, ok: false, e: false, o}); if (s === "habito") nuevoH(x); if (s === "fecha" && v.k === "una" && aa(v.f) !== ANO) return toast(`Esta agenda es de ${ANO}: elige un día de ese año.`); if (s === "fecha") guarda("cfg", ["fechas", nid()], {n: x, f: v.f, k: v.k, a: v.k !== "una", o});
   if (s === "meta") guarda("cfg", ["metas", nid()], {x, c: v.c, y: aa(V.f), o}); if (s === "paso") guarda("cfg", ["metas", f.dataset.i, "p", nid()], {x, ok: false, o});
   const k = f.querySelector("input").dataset.k; pinta(); document.querySelector(`[data-k="${k}"]`)?.focus({preventScroll: true}); });
 document.addEventListener("focusout", () => setTimeout(() => { if (viejo && !escribiendo() && !$("dlg").open) pinta(); }, 250));
