@@ -440,7 +440,7 @@ const P = {
     <div class="dos"><section><h3>Fechas del mes</h3><ul class="fechas">${ev.map(([i, n]) => `<li><span class="nd">${i}</span>${esc(n)}</li>`).join("") || '<li class="suave">Todavía no hay fechas señaladas.</li>'}</ul><button type="button" data-a="ver" data-v="cuaderno" data-sub="fechas" style="margin-top:14px">Añadir una fecha</button></section><section><h3 style="margin-bottom:8px">Notas del mes</h3>${area(mid(), ["n"], "Planes, objetivos, contenido que publicar…", 7, "Notas del mes", "mn")}</section></div></div>`;
   },
   ano() {
-    const y = aa(V.f);
+    const y = ANO;
     return `<div class="entera"><div class="cab"><div><h2>${y}</h2></div></div><div class="anual">${MES.map((n, m) => `<section class="mm tm" style="${tono(m)}"><button type="button" class="tit" data-a="mes" data-m="${m}">${n}${planta(m)}</button>${mini(y, m)}</section>`).join("")}</div><p class="suave" style="margin-top:28px">En rojo, domingos y festivos. Con contorno, tus cumpleaños y fechas importantes.</p></div>`;
   },
   habitos() {
@@ -491,7 +491,7 @@ function pinta(deFuera) {
   const c = $("meses").querySelector("[aria-current]"); if (c && matchMedia("(max-width:860px)").matches) $("meses").scrollLeft = c.offsetLeft - innerWidth / 2 + 30;
   herr();
 }
-function ve(x, sin) { V = {...V, ...x}; sel = null; if (V.v !== "mes") pintar = null; pinta(); if (!sin) { try { history.pushState(V, ""); } catch {} scrollTo(0, 0); } }
+function ve(x, sin) { V = {...V, ...x}; V.f = tope(V.f); sel = null; if (V.v !== "mes") pintar = null; pinta(); if (!sin) { try { history.pushState(V, ""); } catch {} scrollTo(0, 0); } }
 addEventListener("popstate", e => { if (e.state) ve(e.state, 1); });
 const alDia = (i, foco) => { const e = $("d" + i); if (!e) return; if (matchMedia("(max-width:860px)").matches || foco) e.scrollIntoView({block: matchMedia("(max-width:860px)").matches ? "start" : "center", behavior: "smooth"}); };
 
