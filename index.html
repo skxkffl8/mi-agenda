@@ -51,15 +51,19 @@ button:disabled{opacity:.45;cursor:default}
 #meses button{--mt:#fff;min-height:0;height:clamp(40px,6.3vh,54px);width:52px;border:0;border-radius:0 8px 8px 0;background:var(--c);color:var(--mt);padding:0 0 0 4px;font-weight:700;font-size:16px;margin-left:-6px;transition:width .16s,margin .16s}
 #meses button:hover{background:var(--c)!important}
 #meses [aria-current]{width:62px;margin-right:-10px}
+.izq,.entera{padding-left:clamp(46px,3.4vw,50px)!important}.der,.entera{padding-right:clamp(46px,3.4vw,50px)!important}
 .doble{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto 1fr}
 .pag{background:var(--papel);display:grid;grid-row:span 5;grid-template-rows:subgrid;padding:clamp(20px,2.6vw,36px)}
-.izq{border-radius:3px 0 0 3px;background:linear-gradient(90deg,#0000 calc(100% - 46px),light-dark(#22301f24,#0006)),var(--papel)}
+.izq,.der{position:relative}.izq{border-radius:3px 0 0 3px;background:linear-gradient(90deg,#0000 calc(100% - 46px),light-dark(#22301f24,#0006)),var(--papel)}
 .der{border-radius:0 3px 3px 0;background:linear-gradient(270deg,#0000 calc(100% - 46px),light-dark(#22301f1f,#0005)),var(--papel)}
 .entera{background:var(--papel);border-radius:3px;padding:clamp(18px,3vw,44px);position:relative;min-height:70vh}
 .cab{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding-bottom:18px}
 .planta{overflow:visible}.cab .planta{height:150px;margin:-14px 0 -20px;flex:none}
 .pasos{display:flex;align-items:center;gap:4px;margin:12px 0 0 -10px}.pasos .hoy{margin-left:6px}
 .salto{display:none}
+.filo{position:absolute;top:10px;bottom:10px;width:34px;z-index:4;pointer-events:none}.filo.antes{left:10px}.filo.despues{right:10px}
+.filo .ico{position:sticky;top:calc(50vh - 70px);margin-top:150px;width:34px;height:140px;border-radius:0 10px 10px 0;color:var(--mes);pointer-events:auto}.filo.despues .ico{border-radius:10px 0 0 10px}.filo .ico:hover:enabled{background:color-mix(in oklab,var(--mes) 16%,var(--papel))}.filo .ico:disabled{opacity:.2}.filo svg{width:28px;height:28px}
+.vuela{position:absolute!important;z-index:5;pointer-events:none;margin:0;overflow:hidden;backface-visibility:hidden}
 
 /* Días */
 .dia{padding:8px 0 16px;border-top:2px solid var(--mes);position:relative;scroll-margin-top:76px}
@@ -158,10 +162,11 @@ dialog h3{font-size:26px}dialog section{margin-top:20px}dialog h4{margin:0 0 8px
   #libro{border-radius:0;padding:6px 0 0;box-shadow:none}
   .doble{display:block}.pag{display:block;padding:18px 16px;border-radius:0}.izq,.der{background:var(--papel)}.izq{padding-bottom:0}.der{padding-top:0}.der .cab{display:none}
   .entera{padding:18px 16px 32px}.cab{padding-bottom:12px}.cab .planta{height:112px;margin:-8px -6px -14px 0}
-  .salto{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 0 14px}.salto button{padding:4px 0;border-color:var(--raya);line-height:1.15;font-size:15px}.salto b{display:block;font-size:18px}.salto .hoy{background:var(--mes)!important;border-color:var(--mes);color:light-dark(#fff,#17201a)}
+  .filo{display:none}.izq,.der,.entera{padding-left:16px!important;padding-right:16px!important}#libro{touch-action:pan-y pinch-zoom;overflow-x:clip}.tope{display:contents}.semana .pasos .ico{display:none}.semana .pasos{margin-left:0}.semana .pasos .hoy{margin-left:0}
+  .salto{display:grid;grid-template-columns:38px repeat(7,1fr) 38px;gap:3px;padding:8px 4px;position:sticky;top:0;z-index:6;background:var(--papel);border-bottom:1px solid var(--raya)}.salto .ico{width:38px;color:var(--mes)}.salto .ico:disabled{opacity:.25}.salto button:not(.ico){padding:4px 0}.semana .dia{scroll-margin-top:72px}.salto button{padding:4px 0;border-color:var(--raya);line-height:1.15;font-size:15px}.salto b{display:block;font-size:18px}.salto .hoy{background:var(--mes)!important;border-color:var(--mes);color:light-dark(#fff,#17201a)}
   .der .bloque{margin-bottom:12px}.izq .foot{display:flex;flex-direction:column}
   .finde{display:block}.finde .turno{max-width:112px;padding:2px 14px}.finde .dh{gap:10px}.finde .nd{min-width:1.15em}.finde .ico{width:44px;margin:0}
-  .orden{display:flex;flex-direction:column;background:var(--papel)}.orden .pag{display:contents}.orden .cab,.orden .salto,.orden .dia,.orden .foot{margin-left:16px;margin-right:16px}.orden .cab{margin-top:18px}.orden .finde .dia{margin-inline:16px}.orden .izq .foot{order:2;margin-top:8px}.orden .notasem{order:3;margin:24px 0 0;border-radius:0;padding:16px 16px 28px}
+  .orden{display:flex;flex-direction:column;background:var(--papel)}.orden .pag{display:contents}.orden .cab,.orden .dia,.orden .foot{margin-left:16px;margin-right:16px}.orden .cab{margin-top:18px}.orden .finde .dia{margin-inline:16px}.orden .izq .foot{order:2;margin-top:8px}.orden .notasem{order:3;margin:24px 0 0;border-radius:0;padding:16px 16px 28px}
   .rej{margin:0 -16px;border-left:0}.rej>b{padding:4px 0;text-align:center}.mc{min-height:88px;padding:4px 3px;gap:2px}.mc:nth-child(7n){border-right:0}.mc .tu{padding:1px 3px;font-size:12px}.mc .ev,.mc .tx{font-size:12px;overflow-wrap:anywhere;hyphens:auto}.mc .tx{-webkit-line-clamp:1}.mc .pg svg{width:21px;height:21px}.mc .pg{right:1px}.mc .rot{font-size:12px;padding:1px 3px}
   #libro .foot .tar{display:grid;grid-template-columns:44px 1fr 44px 44px;gap:0;padding-bottom:4px}.foot .tar .cat{grid-area:2/2/3/3;justify-self:start;min-height:30px;margin-top:-8px;padding:0 2px}.foot .tar .star{grid-column:3;grid-row:1}.foot .tar .ico:last-child{grid-column:4;grid-row:1}
   .dos{grid-template-columns:1fr}.anual{grid-template-columns:1fr 1fr;gap:26px 20px}.mini{font-size:14px;line-height:24px}.mini span{height:24px}.mm .tit{font-size:21px}
@@ -418,8 +423,8 @@ const corto = s => `${dd(s)} ${MES[mm(s)].slice(0, 3).toLowerCase()}`;
 const P = {
   semana() {
     const l = lunes(V.f), d = i => mas(l, i), h = hoy(), c = eje(V.f);
-    return `<div class="doble orden"><div class="pag izq"><div><div class="cab"><div><h2>${corto(l)} al ${corto(d(6))}</h2><p class="suave" style="margin-top:8px">${aa(l) < ANO ? "Primera semana de " + ANO : `Semana ${nSem(l)} de ${ANO}`}</p>${pasos("Semana", "Esta semana")}</div>${planta(mm(c))}</div>
-    <div class="salto">${[...L].map((x, i) => `<button type="button" data-a="salta" data-i="${i}" class="${d(i) === h ? "hoy" : ""}" aria-label="Ir al ${DIA[i].toLowerCase()} ${dd(d(i))}">${x}<b>${dd(d(i))}</b></button>`).join("")}</div></div>
+    return `<div class="doble orden"><div class="pag izq"><div class="tope"><div class="cab"><div><h2>${corto(l)} al ${corto(d(6))}</h2><p class="suave" style="margin-top:8px">${aa(l) < ANO ? "Primera semana de " + ANO : `Semana ${nSem(l)} de ${ANO}`}</p>${pasos("Semana", "Esta semana")}</div>${planta(mm(c))}</div>
+    <div class="salto">${ico("izq", "antes", "Semana anterior", hay(-1) ? "" : "disabled")}${[...L].map((x, i) => `<button type="button" data-a="salta" data-i="${i}" class="${d(i) === h ? "hoy" : ""}" aria-label="Ir al ${DIA[i].toLowerCase()} ${dd(d(i))}">${x}<b>${dd(d(i))}</b></button>`).join("")}${ico("der", "despues", "Semana siguiente", hay(1) ? "" : "disabled")}</div></div>
     ${[0, 1, 2].map(i => dia(d(i))).join("")}<div class="foot">${bloqueTareas()}${bloqueHab()}</div></div>
     <div class="pag der"><div class="cab"><div><h3 style="color:var(--mes)">${MES[mm(c)]} de ${ANO}</h3><p class="suave" style="max-width:24ch;margin-top:6px">Toca un día para abrir su semana.</p></div>${mini(ANO, mm(c), 1)}</div>
     ${dia(d(3))}${dia(d(4))}<div class="finde">${dia(d(5))}${dia(d(6))}</div>
@@ -483,8 +488,8 @@ const escribiendo = () => document.activeElement?.matches?.("#libro textarea,#li
 function pinta(deFuera) {
   if (deFuera && (escribiendo() || arr)) { viejo = true; return; } viejo = false;
   const lib = $("libro"), m = mm(V.v === "semana" ? eje(V.f) : V.f), a = document.activeElement, k = lib.contains(a) && a.dataset.k, en = k && "selectionStart" in a ? [a.selectionStart, a.selectionEnd] : 0;
-  lib.className = "tm"; lib.style.cssText = tono(m); lib.ariaBusy = modo === "cargando"; lib.inert = modo === "cargando";
-  lib.innerHTML = P[V.v](); lib.querySelectorAll("textarea").forEach(crece);
+  lib.className = "tm " + V.v; lib.style.cssText = tono(m); lib.ariaBusy = modo === "cargando"; lib.inert = modo === "cargando";
+  lib.innerHTML = P[V.v]() + (["semana", "mes", "habitos"].includes(V.v) ? [["antes", "izq", -1, "anterior"], ["despues", "der", 1, "siguiente"]].map(([a, i, n, t]) => `<div class="filo ${a}">${ico(i, a, (V.v === "semana" ? "Semana " : "Mes ") + t, hay(n) ? "" : "disabled")}</div>`).join("") : ""); lib.querySelectorAll("textarea").forEach(crece);
   if (k) { const e = lib.querySelector(`[data-k="${k}"]`); e?.focus({preventScroll: true}); try { if (en) e.setSelectionRange(...en); } catch {} }
   $("vistas").innerHTML = Object.entries(VIS).map(([q, x]) => `<button type="button" data-a="ver" data-v="${q}" ${V.v === q ? 'aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${x[1]}</svg>${x[0]}</button>`).join("");
   $("meses").innerHTML = MES.map((n, i) => `<button type="button" style="${tono(i)}" data-a="mes" data-m="${i}" aria-label="${n}" ${i === m && V.v !== "ano" && V.v !== "cuaderno" ? 'aria-current="true"' : ""}>${n.slice(0, 3)}</button>`).join("");
@@ -533,7 +538,35 @@ const suelta = e => {
 document.addEventListener("pointerup", suelta); document.addEventListener("pointercancel", suelta);
 
 /* ---------- Acciones ---------- */
-const mueve = n => { if (hay(n)) ve({f: alli(n)}); };
+/* Pasar página: bordes del libro, flechas del teclado, tira de días o deslizando el dedo */
+const PASA = ["semana", "mes", "habitos"], movil = () => matchMedia("(max-width:860px)").matches, quieto = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+function mueve(n, x0 = 0) {
+  const lib = $("libro"), hoja = lib.firstElementChild; if (!PASA.includes(V.v) || modo === "cargando") return;
+  if (!hay(n)) { if (!quieto()) hoja.animate([{transform: `translateX(${x0}px)`}, {transform: `translateX(${x0 ? 0 : -n * 10}px)`}, {transform: "none"}], {duration: 220}); return; }
+  if (document.activeElement?.matches?.("#libro textarea,#libro input,#libro select")) document.activeElement.blur();
+  const y = scrollY, k = document.activeElement?.closest?.(".filo,.salto") ? document.activeElement.dataset.a : "", copiaDe = q => { const o = lib.querySelector(q); if (!o) return null; const c = o.cloneNode(true), v = [...o.querySelectorAll("textarea")]; c.querySelectorAll("textarea").forEach((t, i) => t.value = v[i].value); c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); c.inert = true; c.ariaHidden = "true"; c.classList.add("vuela"); const b = o.getBoundingClientRect(), l = lib.getBoundingClientRect(); c.style.cssText = `left:${b.left - l.left}px;top:${b.top - l.top}px;width:${b.width}px;height:${b.height}px;`; return c; };
+  const doble = V.v === "semana" && !movil(), vieja = quieto() || movil() ? null : copiaDe(doble ? (n > 0 ? ".der" : ".izq") : ".entera"), fondo = doble && vieja ? copiaDe(n > 0 ? ".izq" : ".der") : null;
+  ve({f: alli(n)}, 1); try { history.replaceState(V, ""); } catch {}
+  const arriba = lib.getBoundingClientRect().top + scrollY; scrollTo({top: movil() ? Math.min(y, arriba) : y, behavior: "instant"});
+  if (k) lib.querySelector(`[data-a="${k}"]:not(:disabled)`)?.focus({preventScroll: true});
+  if (quieto()) return;
+  if (!vieja) { lib.firstElementChild.animate([{transform: `translateX(${n * 60}%)`, opacity: .2}, {transform: "none", opacity: 1}], {duration: 240, easing: "cubic-bezier(.2,.7,.2,1)"}); return; }
+  lib.append(vieja); const eje3 = n > 0 ? "left center" : "right center", p = "perspective(2400px) ";
+  vieja.style.transformOrigin = eje3;
+  vieja.animate([{transform: p + "rotateY(0)", filter: "none"}, {transform: p + `rotateY(${n > 0 ? -90 : 90}deg)`, filter: "brightness(.8)"}], {duration: 230, easing: "ease-in", fill: "forwards"}).onfinish = () => vieja.remove();
+  if (fondo) { fondo.style.zIndex = 1; lib.append(fondo); }
+  if (doble) { const nueva = lib.querySelector(n > 0 ? ".izq" : ".der"); nueva.style.transformOrigin = n > 0 ? "right center" : "left center"; nueva.style.zIndex = 2; nueva.animate([{transform: p + `rotateY(${n > 0 ? 90 : -90}deg)`, filter: "brightness(.8)"}, {transform: p + "rotateY(0)", filter: "none"}], {duration: 260, delay: 230, easing: "ease-out", fill: "backwards"}).onfinish = () => { fondo?.remove(); nueva.style.transformOrigin = nueva.style.zIndex = ""; }; }
+}
+let dedo = null;
+$("libro").addEventListener("touchstart", e => { const t = e.touches[0]; dedo = null; if (e.touches.length > 1 || !PASA.includes(V.v) || t.clientX < 22 || t.clientX > innerWidth - 22 || e.target.closest(".peg,select") || (e.target.matches("textarea,input") && e.target === document.activeElement)) return; dedo = {x: t.clientX, y: t.clientY, t: e.timeStamp, d: 0, h: null}; }, {passive: true});
+$("libro").addEventListener("touchmove", e => { if (!dedo) return; if (e.touches.length > 1) return sueltaDedo(1); const t = e.touches[0], dx = t.clientX - dedo.x, dy = t.clientY - dedo.y;
+  if (!dedo.h) { if (Math.hypot(dx, dy) < 12) return; if (Math.abs(dx) < Math.abs(dy) * 1.5) { dedo = null; return; } dedo.h = $("libro").firstElementChild; }
+  dedo.d = dx; dedo.h.style.transform = `translateX(${hay(dx < 0 ? 1 : -1) ? dx : dx / 5}px)`; }, {passive: true});
+function sueltaDedo(no) { const d = dedo; dedo = null; if (!d?.h) return; d.h.style.transform = ""; const n = d.d < 0 ? 1 : -1, v = Math.abs(d.d);
+  if (no !== 1 && hay(n) && (v > innerWidth * .22 || (v > 40 && v / (d.fin - d.t) > .45))) return mueve(n, d.d);
+  if (!quieto()) d.h.animate([{transform: `translateX(${hay(n) ? d.d : d.d / 5}px)`}, {transform: "none"}], {duration: 180}); }
+$("libro").addEventListener("touchend", e => { if (dedo) dedo.fin = e.timeStamp; sueltaDedo(); }); $("libro").addEventListener("touchcancel", () => sueltaDedo(1));
+document.addEventListener("keydown", e => { if (!/^Arrow(Left|Right)$/.test(e.key) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || $("dlg").open || e.target.closest?.("input,textarea,select,.peg")) return; if (PASA.includes(V.v)) { e.preventDefault(); mueve(e.key === "ArrowRight" ? 1 : -1); } });
 const nuevoH = n => guarda("cfg", ["habitos", nid()], {n, o: Date.now()});
 const A = {
   ver: d => ve({v: d.v, ...(d.sub ? {sub: d.sub} : {})}), sub: d => ve({sub: d.sub}), antes: () => mueve(-1), despues: () => mueve(1),
